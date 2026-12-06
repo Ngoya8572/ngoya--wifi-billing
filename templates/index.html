@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · NGOYA WiFi{% endblock %}
+{% block content %}
+<div class="heading-row"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p class="muted">Welcome, {{ session.get('username') }}. Here is your WiFi business overview.</p></div><span class="status">SYSTEM ONLINE</span></div>
+<div class="stats">
+  <div class="stat"><span>Customers</span><strong>{{ stats.customers }}</strong></div>
+  <div class="stat"><span>Vouchers created</span><strong>{{ stats.vouchers }}</strong></div>
+  <div class="stat"><span>Unused vouchers</span><strong>{{ stats.unused }}</strong></div>
+  <div class="stat"><span>Confirmed revenue</span><strong>KSh {{ '%.2f'|format(stats.revenue) }}</strong></div>
+</div>
+<div class="panel">
+  <div class="panel-head"><div><h2>Quick actions</h2><p class="muted">Manage the main parts of your WiFi service.</p></div></div>
+  <div class="actions">
+    <a class="action" href="{{ url_for('customers') }}">＋ Add customer</a>
+    <a class="action" href="{{ url_for('packages') }}">＋ Create package</a>
+    <a class="action" href="{{ url_for('vouchers') }}">＋ Generate voucher</a>
+    <a class="action" href="{{ url_for('payments') }}">＋ Record payment</a>
+  </div>
+</div>
+<div class="panel">
+  <h2>Recent payments</h2>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th><th>Date</th></tr></thead><tbody>
+  {% for p in recent %}<tr><td>{{ p.customer_name or '—' }}</td><td>KSh {{ '%.2f'|format(p.amount) }}</td><td>{{ p.method }}</td><td>{{ p.reference or '—' }}</td><td><span class="tag">{{ p.status }}</span></td><td>{{ p.created_at }}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">No payment records yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+<div class="notice warning">Option A limitation: this app records sales and voucher times. It does not automatically authenticate, redirect, throttle or disconnect devices on a standard Android hotspot.</div>
+{% endblock %}

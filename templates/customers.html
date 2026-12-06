@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Customers · NGOYA WiFi{% endblock %}
+{% block content %}
+<div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Customers</h1>
+<div class="panel"><h2>Add customer</h2><form method="post" class="form-grid"><div><label>Customer name</label><input name="name" required placeholder="Full name"></div><div><label>Phone number</label><input name="phone" placeholder="07XXXXXXXX"></div><div class="form-end"><button class="primary">Save customer</button></div></form></div>
+<div class="panel"><h2>Customer list</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Created</th></tr></thead><tbody>{% for c in customers %}<tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.phone or '—' }}</td><td>{{ c.created_at }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No customers added.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NGOYA WiFi{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin_id') %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">NGOYA <span>WiFi</span></a>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('customers') }}">Customers</a>
+    <a href="{{ url_for('packages') }}">Packages</a>
+    <a href="{{ url_for('vouchers') }}">Vouchers</a>
+    <a href="{{ url_for('payments') }}">Payments</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+</header>
+{% endif %}
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>NGOYA WiFi Billing System · Local prototype</footer>
+</body>
+</html>

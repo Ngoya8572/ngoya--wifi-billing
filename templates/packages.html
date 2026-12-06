@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Packages · NGOYA WiFi{% endblock %}
+{% block content %}
+<div class="eyebrow">PRICING</div><h1>Internet packages</h1>
+<div class="panel"><h2>Create package</h2><form method="post" class="form-grid"><div><label>Package name</label><input name="name" required placeholder="e.g. 2 Hours"></div><div><label>Price (KSh)</label><input name="price" type="number" min="0" step="0.01" required></div><div><label>Duration (hours)</label><input name="hours" type="number" min="1" required></div><div class="form-end"><button class="primary">Add package</button></div></form></div>
+<div class="package-grid">{% for p in packages %}<div class="package"><span class="muted">{{ p.duration_hours }} hours</span><h2>{{ p.name }}</h2><strong>KSh {{ '%.2f'|format(p.price) }}</strong></div>{% else %}<p>No packages.</p>{% endfor %}</div>
+{% endblock %}

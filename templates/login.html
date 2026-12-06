@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Login · NGOYA WiFi{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="eyebrow">INTERNET MANAGEMENT</div>
+  <h1>NGOYA <span>WiFi</span></h1>
+  <p class="muted">Sign in to manage customers, packages, vouchers and payments.</p>
+  <form method="post">
+    <label>Username</label><input name="username" required autocomplete="username" placeholder="Admin username">
+    <label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Password">
+    <button class="primary full">Sign in</button>
+  </form>
+  <p class="small muted">First login: admin / ChangeMe123! — change this before using the system beyond local testing.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Vouchers · NGOYA WiFi{% endblock %}
+{% block content %}
+<div class="eyebrow">ACCESS CODES</div><h1>WiFi vouchers</h1>
+<div class="panel"><h2>Generate voucher</h2><form method="post" class="form-grid"><div><label>Customer</label><select name="customer_id" required><option value="">Choose customer</option>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }} · {{ c.phone or 'No phone' }}</option>{% endfor %}</select></div><div><label>Package</label><select name="package_id" required><option value="">Choose package</option>{% for p in packages %}<option value="{{ p.id }}">{{ p.name }} — KSh {{ '%.2f'|format(p.price) }}</option>{% endfor %}</select></div><div class="form-end"><button class="primary">Generate code</button></div></form></div>
+<div class="panel"><h2>Voucher register</h2><div class="table-wrap"><table><thead><tr><th>Code</th><th>Customer</th><th>Package</th><th>Status</th><th>Expiry</th><th>Action</th></tr></thead><tbody>
+{% for v in vouchers %}<tr><td><strong class="code">{{ v.code }}</strong></td><td>{{ v.customer_name or '—' }}</td><td>{{ v.package_name }}</td><td><span class="tag">{{ v.status }}</span></td><td>{{ v.expires_at or 'Not activated' }}</td><td>{% if v.status == 'Unused' %}<form method="post" action="{{ url_for('activate_voucher', voucher_id=v.id) }}"><button class="secondary small-btn">Mark active</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">No vouchers created.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<p class="muted small">Activating a voucher starts its recorded timer only. It does not switch a customer's phone hotspot access on or off.</p>
+{% endblock %}
